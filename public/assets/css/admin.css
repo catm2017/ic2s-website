@@ -1,0 +1,31 @@
+/* IC2S back-office (Filament) theme: black sidebar, light grey content area. */
+
+/* Light grey page background (light mode) */
+html:not(.dark) .fi-body,
+html:not(.dark) .fi-main-ctn { background-color: #f1f3f5; }
+
+/* Black sidebar */
+.fi-sidebar,
+.fi-sidebar .fi-sidebar-header,
+.fi-sidebar .fi-sidebar-nav,
+.fi-sidebar .fi-sidebar-footer { background-color: #0b0b0c !important; }
+.fi-sidebar { border-inline-end: 1px solid #1f1f22; }
+.fi-sidebar .fi-sidebar-header { border-bottom: 1px solid #1f1f22; box-shadow: none; }
+
+/* Sidebar text and icons */
+.fi-sidebar .fi-logo,
+.fi-sidebar .fi-sidebar-header a { color: #fff !important; }
+.fi-sidebar .fi-sidebar-group-label { color: #8b8f96 !important; }
+.fi-sidebar .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-icon,
+.fi-sidebar .fi-sidebar-group-btn .fi-icon,
+.fi-sidebar .fi-sidebar-group-collapse-btn,
+.fi-sidebar .fi-icon-btn { color: #d4d6da !important; }
+
+/* Hover and active item: green accent of the site */
+.fi-sidebar .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-item-btn:focus-visible { background-color: #1c1c1f !important; }
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn { background-color: rgba(0, 133, 63, .22) !important; }
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-icon { color: #4ade80 !important; }
+.fi-sidebar .fi-icon-btn:hover { background-color: #1c1c1f !important; color: #fff !important; }

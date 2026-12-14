@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@hasSection('title')@yield('title') | IC2S 2027 @else IC2S 2027 | International Conference · Rabat, 3–4 May 2027 @endif</title>
+  <title>@hasSection('title')@yield('title') | {{ $conference->short_name }} @else {{ $conference->short_name }} | International Conference · {{ $conference->city }}, {{ $conference->dateRange() }} @endif</title>
   <meta name="description" content="@yield('description', config('ic2s.description'))">
   <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/favicon.svg') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">

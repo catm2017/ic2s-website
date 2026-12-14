@@ -1,18 +1,18 @@
 <div class="topbar">
   <div class="container">
     <div>
-      <span>📅 3 – 4 May 2027</span>
-      <span>📍 SUPMTI Rabat, Morocco</span>
+      <span>📅 {{ $conference->dateRange() }}</span>
+      <span>📍 {{ $conference->venue }}, {{ $conference->country }}</span>
     </div>
-    <div><a href="{{ route('call-for-papers') }}">Call for Papers — coming soon</a></div>
+    @if ($conference->topbar_text)<div><a href="{{ route('call-for-papers') }}">{{ $conference->topbar_text }}</a></div>@endif
   </div>
 </div>
 <header class="site-header">
   <div class="flag-ribbon" aria-hidden="true"></div>
   <div class="container">
-    <a class="brand" href="{{ route('home') }}" aria-label="IC2S 2027 home">
+    <a class="brand" href="{{ route('home') }}" aria-label="{{ $conference->short_name }} home">
       <img src="{{ asset('assets/img/logo-ic2s.svg') }}" alt="">
-      <span class="brand-text"><strong>IC2S 2027</strong><small>Rabat · Morocco &amp; Senegal</small></span>
+      <span class="brand-text"><strong>{{ $conference->short_name }}</strong><small>Rabat · Morocco &amp; Senegal</small></span>
     </a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span></button>
     <nav class="main-nav" id="main-nav" aria-label="Main">
@@ -33,7 +33,7 @@
         <li><a href="{{ route('registration') }}" class="{{ request()->routeIs('registration') ? 'active' : '' }}">Registration</a></li>
         <li><a href="{{ route('venue') }}" class="{{ request()->routeIs('venue') ? 'active' : '' }}">Venue</a></li>
         <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a></li>
-        <li><a class="btn btn-primary" href="{{ route('call-for-papers') }}#submit">Submit a Paper</a></li>
+        <li><a class="btn btn-primary" href="{{ $conference->submission_url ?: route('call-for-papers').'#submit' }}">Submit a Paper</a></li>
       </ul>
     </nav>
   </div>

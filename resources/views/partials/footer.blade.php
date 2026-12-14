@@ -28,8 +28,8 @@
       <div>
         <h4>Contact</h4>
         <ul>
-          <li>SUPMTI Rabat, Rabat, Morocco</li>
-          <li><a href="mailto:contact@ic2s-conf.org">contact@ic2s-conf.org</a> <span class="tba">placeholder</span></li>
+          <li>{{ $conference->venue }}, {{ $conference->city }}, {{ $conference->country }}</li>
+          <li>@if ($conference->contact_email)<a href="mailto:{{ $conference->contact_email }}">{{ $conference->contact_email }}</a>@else<span class="tba">To be announced</span>@endif</li>
           <li><a href="{{ route('venue') }}">Venue &amp; travel</a></li>
           <li><a href="{{ route('contact') }}">Contact form</a></li>
         </ul>
@@ -37,7 +37,7 @@
     </div>
   </div>
   <div class="container footer-bottom">
-    <span>© <span data-year>2027</span> IC2S · Organized by SUPMTI Rabat (Morocco) and EPT (Senegal)</span>
+    <span>© <span data-year>{{ $conference->starts_on->year }}</span> IC2S · Organized by SUPMTI Rabat (Morocco) and EPT (Senegal)</span>
     <span><a href="{{ route('credits') }}">Image credits</a></span>
   </div>
 </footer>

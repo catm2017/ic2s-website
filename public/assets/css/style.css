@@ -364,3 +364,7 @@ textarea { min-height: 140px; resize: vertical; }
 /* Contact form feedback (Laravel) */
 .form-status { margin: 0 0 1rem; padding: .8rem 1rem; border-radius: 6px; background: rgba(0,133,63,.1); color: var(--green-dark); font-weight: 500; }
 .form-errors { margin: 0 0 1rem; padding: .8rem 1rem .8rem 2rem; border-radius: 6px; background: rgba(193,39,45,.08); color: var(--red); }
+
+/* Member / speaker photos uploaded from the back-office */
+.avatar-photo { overflow: hidden; background: var(--bg-soft); }
+.avatar-photo img { width: 100%; height: 100%; object-fit: cover; }

@@ -1,19 +1,21 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
 /*
-| IC2S 2027 site. Each static page of the original HTML template is a
-| Blade view in resources/views/pages; the route name is used by route()
-| in the menu and for the active menu item.
+| IC2S site. Pages with content managed in the back-office (/admin) go
+| through PageController; the others are plain Blade views. Route names
+| are used by route() in the menu and for the active menu item.
 */
-Route::view('/', 'pages.home')->name('home');
+Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/tracks', [PageController::class, 'tracks'])->name('tracks');
+Route::get('/important-dates', [PageController::class, 'importantDates'])->name('important-dates');
+Route::get('/committees', [PageController::class, 'committees'])->name('committees');
+Route::get('/program', [PageController::class, 'program'])->name('program');
 
-foreach ([
-    'about', 'tracks', 'call-for-papers', 'important-dates', 'committees',
-    'program', 'past-events', 'registration', 'venue', 'contact', 'credits',
-] as $page) {
+foreach (['about', 'call-for-papers', 'past-events', 'registration', 'venue', 'contact', 'credits'] as $page) {
     Route::view("/{$page}", "pages.{$page}")->name($page);
 }
 

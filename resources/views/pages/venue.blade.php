@@ -12,7 +12,7 @@
       <p class="lead">The conference takes place at SUPMTI Rabat, in Morocco's capital city.</p>
       <ul class="check-list">
         <li>Address: SUPMTI Rabat, Rabat, Morocco <span class="tba">full address to add</span></li>
-        <li>Dates: Monday 3 – Tuesday 4 May 2027</li>
+        <li>Dates: {{ $conference->dateRange(true) }}</li>
         <li>Nearest airport: Rabat–Salé Airport (RBA); Casablanca Mohammed V (CMN) is about 1h30 away by train or road</li>
       </ul>
     </div>

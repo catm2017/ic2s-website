@@ -11,8 +11,8 @@
       <h2>Contact the organizers</h2>
       <p class="lead">Questions about submissions, registration or travel? Write to us.</p>
       <ul class="check-list">
-        <li>Email: <a href="mailto:contact@ic2s-conf.org">contact@ic2s-conf.org</a> <span class="tba">placeholder</span></li>
-        <li>Venue: SUPMTI Rabat, Rabat, Morocco</li>
+        <li>Email: @if ($conference->contact_email)<a href="mailto:{{ $conference->contact_email }}">{{ $conference->contact_email }}</a>@else<span class="tba">To be announced</span>@endif</li>
+        <li>Venue: {{ $conference->venue }}, {{ $conference->city }}, {{ $conference->country }}</li>
         <li>Partner: École Polytechnique de Thiès, Senegal</li>
       </ul>
     </div>

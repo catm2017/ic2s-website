@@ -3,44 +3,41 @@
 @section('title', 'Program')
 
 @section('content')
-@include('partials.page-hero', ['title' => 'Program', 'subtitle' => 'Two days of sessions, keynotes and exchanges.'])
+@include('partials.page-hero', ['title' => 'Program', 'subtitle' => $conference->dayCount() === 2 ? 'Two days of sessions, keynotes and exchanges.' : 'Sessions, keynotes and exchanges.'])
 <section class="section">
   <div class="container">
-    <div class="notice reveal" style="margin-bottom:2.5rem">⏳ The detailed program will be published after paper acceptance. The outline below is indicative.</div>
+    @if ($conference->program_notice)
+    <div class="notice reveal" style="margin-bottom:2.5rem">⏳ {{ $conference->program_notice }}</div>
+    @endif
+    @if ($days->isEmpty())
+    <p class="lead">The program will be published soon.</p>
+    @else
     <div class="grid grid-2">
+      @foreach ($days as $day => $items)
       <div class="card reveal">
-        <span class="kicker">Day 1</span><h3>Monday 3 May 2027</h3>
+        <span class="kicker">Day {{ $loop->iteration }}</span><h3>{{ \Illuminate\Support\Carbon::parse($day)->format('l j F Y') }}</h3>
         <div class="table-wrap" style="margin-top:1rem"><table><tbody>
-          <tr><td>08:30</td><td>Registration &amp; welcome coffee</td></tr>
-          <tr><td>09:30</td><td>Opening ceremony</td></tr>
-          <tr><td>10:30</td><td>Keynote talk <span class="tba">TBA</span></td></tr>
-          <tr><td>11:30</td><td>Session — Cybersecurity</td></tr>
-          <tr><td>13:00</td><td>Lunch</td></tr>
-          <tr><td>14:30</td><td>Session — AI &amp; Machine Learning</td></tr>
-          <tr><td>16:30</td><td>Networking</td></tr>
+          @foreach ($items as $item)
+          <tr><td>{{ $item->timeLabel() }}</td><td>{{ $item->title }}@if ($item->speaker) — {{ $item->speaker }}@endif @if ($item->room)<small> · {{ $item->room }}</small>@endif @if ($item->is_tba)<span class="tba">TBA</span>@endif</td></tr>
+          @endforeach
         </tbody></table></div>
       </div>
-      <div class="card reveal">
-        <span class="kicker">Day 2</span><h3>Tuesday 4 May 2027</h3>
-        <div class="table-wrap" style="margin-top:1rem"><table><tbody>
-          <tr><td>09:00</td><td>Keynote talk <span class="tba">TBA</span></td></tr>
-          <tr><td>10:00</td><td>Session — Web Technologies &amp; Applications</td></tr>
-          <tr><td>12:00</td><td>Doctoral students session</td></tr>
-          <tr><td>13:00</td><td>Lunch</td></tr>
-          <tr><td>14:30</td><td>Morocco – Senegal joint research round table</td></tr>
-          <tr><td>16:00</td><td>Awards &amp; closing ceremony</td></tr>
-        </tbody></table></div>
-      </div>
+      @endforeach
     </div>
+    @endif
   </div>
 </section>
 <section class="section section-soft">
   <div class="container">
-    <div class="section-head center reveal"><span class="kicker">Keynote speakers</span><h2>To be announced</h2><p class="lead">Keynote speakers will be announced soon.</p></div>
+    <div class="section-head center reveal"><span class="kicker">Keynote speakers</span><h2>{{ $speakers->isEmpty() ? 'To be announced' : 'Invited speakers' }}</h2>@if ($speakers->isEmpty())<p class="lead">Keynote speakers will be announced soon.</p>@endif</div>
     <div class="grid grid-3">
+      @forelse ($speakers as $person)
+      <div class="card person reveal">@include('partials.avatar')<h4>{{ $person->name }}</h4>@if ($person->affiliation)<div class="affil">{{ $person->affiliation }}</div>@endif @if ($person->talk_title)<div class="role">“{{ $person->talk_title }}”</div>@endif</div>
+      @empty
+      @for ($i = 0; $i < 3; $i++)
       <div class="card person reveal"><div class="avatar">?</div><h4>Keynote speaker</h4><div class="affil">To be announced</div></div>
-      <div class="card person reveal"><div class="avatar">?</div><h4>Keynote speaker</h4><div class="affil">To be announced</div></div>
-      <div class="card person reveal"><div class="avatar">?</div><h4>Keynote speaker</h4><div class="affil">To be announced</div></div>
+      @endfor
+      @endforelse
     </div>
   </div>
 </section>

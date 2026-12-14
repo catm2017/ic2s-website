@@ -31,8 +31,7 @@
   <div class="container">
     <div class="section-head center reveal"><span class="kicker">Organizers</span><h2>Co-organized by</h2></div>
     <div class="partners reveal">
-      <div class="partner"><img src="{{ asset('assets/img/logos/supmti-rabat.svg') }}" alt="SUPMTI Rabat logo"><div><strong>SUPMTI Rabat</strong><small>GENIUS Laboratory · Morocco</small></div></div>
-      <div class="partner"><img src="{{ asset('assets/img/logos/ept-senegal.svg') }}" alt="EPT logo"><div><strong>École Polytechnique de Thiès</strong><small>Senegal</small></div></div>
+      @include('partials.partners')
     </div>
   </div>
 </section>
