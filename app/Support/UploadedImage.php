@@ -3,11 +3,13 @@
 namespace App\Support;
 
 /**
- * Public URL of an image uploaded from the back-office (uploads disk).
+ * Public URL of an image uploaded from the back-office.
+ * Files live in storage/app/public and are served from /storage
+ * (run `php artisan storage:link` once per server).
  */
 class UploadedImage
 {
-    public const DISK = 'uploads';
+    public const DISK = 'public';
 
     public static function url(?string $path): ?string
     {
@@ -19,6 +21,6 @@ class UploadedImage
             return $path;
         }
 
-        return asset('uploads/'.ltrim($path, '/'));
+        return asset('storage/'.ltrim($path, '/'));
     }
 }

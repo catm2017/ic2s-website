@@ -23,7 +23,7 @@ class BackOfficeTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        Storage::fake('uploads');
+        Storage::fake('public');
         $this->seed(ContentSeeder::class);
     }
 
@@ -83,8 +83,8 @@ class BackOfficeTest extends TestCase
             ->assertHasNoFormErrors();
 
         $member = CommitteeMember::where('name', 'Awa Ndiaye')->firstOrFail();
-        Storage::disk('uploads')->assertExists($member->photo);
-        $this->get('/committees')->assertSee('Awa Ndiaye')->assertSee('uploads/'.$member->photo);
+        Storage::disk('public')->assertExists($member->photo);
+        $this->get('/committees')->assertSee('Awa Ndiaye')->assertSee('storage/'.$member->photo);
 
         $old = $member->photo;
         Livewire::test(EditCommitteeMember::class, ['record' => $member->getRouteKey()])
@@ -94,6 +94,6 @@ class BackOfficeTest extends TestCase
             ->assertHasNoFormErrors();
 
         $this->assertNotSame($old, $member->fresh()->photo, 'photo was not replaced');
-        Storage::disk('uploads')->assertMissing($old);
+        Storage::disk('public')->assertMissing($old);
     }
 }

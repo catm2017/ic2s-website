@@ -19,7 +19,7 @@ class PublicPagesTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        Storage::fake('uploads');
+        Storage::fake('public');
         $this->seed(ContentSeeder::class);
     }
 

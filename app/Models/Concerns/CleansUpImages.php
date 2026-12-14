@@ -6,7 +6,7 @@ use App\Support\UploadedImage;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Deletes an uploaded image from the uploads disk when it is replaced or
+ * Deletes an uploaded image from the public disk (storage/app/public) when it is replaced or
  * when its record is deleted. The model lists its image columns in
  * `protected array $imageFields`.
  */

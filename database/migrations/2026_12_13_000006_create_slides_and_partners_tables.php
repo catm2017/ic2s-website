@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('slides', function (Blueprint $table) {
             $table->id();
             $table->string('caption')->nullable();
-            $table->string('image')->nullable();        // uploaded file (uploads disk)
+            $table->string('image')->nullable();        // uploaded file (public disk)
             $table->string('fallback_url')->nullable(); // online photo used if the file is missing
             $table->unsignedInteger('sort_order')->default(0)->index();
             $table->boolean('is_published')->default(true);

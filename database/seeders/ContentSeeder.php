@@ -145,7 +145,7 @@ class ContentSeeder extends Seeder
     {
         $disk = Storage::disk(UploadedImage::DISK);
 
-        // Copy a bundled template image into the uploads folder so it can be replaced from the back-office.
+        // Copy a bundled template image into storage/app/public so it can be replaced from the back-office.
         $copy = function (string $asset, string $target) use ($disk): ?string {
             $source = public_path('assets/img/'.$asset);
             if (! is_file($source)) {

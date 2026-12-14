@@ -38,25 +38,13 @@ return [
             'report' => false,
         ],
 
-        // Images uploaded from the back-office (photos, slider, logos).
-        // Stored directly under public/uploads so no storage:link symlink is
-        // needed (symlinks are unreliable on Homestead shared folders).
-        'uploads' => [
-            'driver' => 'local',
-            'root' => public_path('uploads'),
-            // Relative URL: works on whatever host the site is opened with
-            // (ic2s-website.local, the VM IP...), so the back-office image
-            // previews never hit a cross-origin (CORS) error.
-            'url' => '/uploads',
-            'visibility' => 'public',
-            'throw' => false,
-            'report' => false,
-        ],
-
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            // Relative URL (served through the `php artisan storage:link`
+            // symlink): works on any host the site is opened with, so the
+            // back-office image previews never hit a CORS error.
+            'url' => '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

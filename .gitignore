@@ -35,4 +35,3 @@ auth.json
 
 .DS_Store
 *.log
-/public/uploads
