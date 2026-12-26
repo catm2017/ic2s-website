@@ -29,7 +29,7 @@ class ConferenceSetting extends Model
             'short_name' => 'IC2S 2027',
             'full_name' => 'International Conference on Cybersecurity, Artificial Intelligence and Web Technologies',
             'edition_label' => '1st International Conference · Morocco & Senegal',
-            'tagline' => 'International Conference on Cybersecurity, Artificial Intelligence and Web Technologies — a forum for researchers and doctoral students to present and discuss their work.',
+            'tagline' => 'International Conference on Cybersecurity, Artificial Intelligence and Web Technologies — a forum for researchers and PhD students to present and discuss their work.',
             'starts_on' => '2027-05-03',
             'ends_on' => '2027-05-04',
             'opening_time' => '09:00',

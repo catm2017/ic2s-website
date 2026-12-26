@@ -21,7 +21,7 @@
     @endif
 
     @foreach ([['senior', 'Steering', 'Senior Committee', 'grid-3'], ['junior', 'Organizing', 'Junior Committee', 'grid-4'], ['scientific', 'Review', 'Scientific Committee', 'grid-4']] as [$key, $kicker, $heading, $grid])
-    <div class="section-head reveal"><span class="kicker">{{ $kicker }}</span><h2>{{ $heading }}</h2>
+    <div class="section-head reveal" id="{{ $key }}" style="scroll-margin-top:calc(var(--header-h) + 1rem)"><span class="kicker">{{ $kicker }}</span><h2>{{ $heading }}</h2>
       @if (($members[$key] ?? collect())->isEmpty())<p class="lead">The list of {{ strtolower($heading) }} members will be published soon.</p>@endif
     </div>
     @if (($members[$key] ?? collect())->isNotEmpty())

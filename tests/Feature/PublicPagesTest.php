@@ -67,4 +67,19 @@ class PublicPagesTest extends TestCase
         $this->get('/tracks')->assertSee('Network and system security')->assertDontSee('Web Technologies &amp; Applications', false);
         $this->get('/')->assertSee('Two tracks, one community');
     }
+
+    public function test_presentation_feedback(): void
+    {
+        $this->get('/')
+            ->assertDontSee('Past Events')
+            ->assertSee('committees#senior', false)->assertSee('committees#junior', false)
+            ->assertSee('researchers and PhD students')->assertDontSee('doctoral students');
+        $this->get('/tracks')->assertDontSee('Web security and privacy');
+        $this->get('/committees')->assertSee('id="senior"', false)->assertSee('id="junior"', false);
+        $this->get('/important-dates')->assertSee('28 February 2027')->assertSee('3 – 4 April 2027');
+        $this->get('/about')
+            ->assertSee('Co-organizing institutes')->assertDontSee('<h3>Morocco and Senegal</h3>', false)
+            ->assertDontSee('supmti-rabat.svg')->assertSee('partner-mark', false)
+            ->assertSee('researchers and PhD students a place');
+    }
 }

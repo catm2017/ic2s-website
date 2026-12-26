@@ -64,14 +64,18 @@ class ContentSeeder extends Seeder
 
         $rows = [
             ['Call for Papers release', null, false],
-            ['Paper submission deadline', 'Paper submission', true],
+            ['Paper submission deadline', 'Paper submission', true, '2027-02-28'],
             ['Notification of acceptance', 'Notification to authors', true],
             ['Final (camera-ready) paper', 'Final paper', true],
-            ['Registration deadline', null, false],
+            ['Registration deadline', null, false, '2027-04-03', '2027-04-04'],
         ];
 
-        foreach ($rows as $i => [$title, $short, $timeline]) {
-            ImportantDate::create(['title' => $title, 'short_title' => $short, 'in_timeline' => $timeline, 'sort_order' => $i + 1]);
+        foreach ($rows as $i => $row) {
+            [$title, $short, $timeline] = $row;
+            ImportantDate::create([
+                'title' => $title, 'short_title' => $short, 'in_timeline' => $timeline, 'sort_order' => $i + 1,
+                'date' => $row[3] ?? null, 'end_date' => $row[4] ?? null, 'status' => isset($row[3]) ? 'confirmed' : 'pending',
+            ]);
         }
     }
 
@@ -97,7 +101,7 @@ class ContentSeeder extends Seeder
             [
                 'title' => 'Web Technologies & Applications', 'slug' => 'web', 'color' => 'red', 'icon' => 'globe',
                 'summary' => 'Design, engineering and evaluation of web systems and applications.',
-                'topics' => ['Web engineering and architectures', 'Accessibility and usability', 'Web performance and optimization', 'Web services, APIs and the semantic web', 'Mobile and progressive web apps', 'Web security and privacy'],
+                'topics' => ['Web engineering and architectures', 'Accessibility and usability', 'Web performance and optimization', 'Web services, APIs and the semantic web', 'Mobile and progressive web apps'],
                 'example' => 'Measuring accessibility and performance in web applications.',
             ],
         ];
@@ -175,7 +179,7 @@ class ContentSeeder extends Seeder
         }
 
         if (Partner::query()->doesntExist()) {
-            Partner::create(['name' => 'SUPMTI Rabat', 'subtitle' => 'GENIUS Laboratory · Morocco', 'logo' => $copy('logos/supmti-rabat.svg', 'partners/supmti-rabat.svg'), 'sort_order' => 1]);
+            Partner::create(['name' => 'SUPMTI Rabat', 'subtitle' => 'GENIUS Laboratory · Morocco', 'logo' => null, 'sort_order' => 1]);
             Partner::create(['name' => 'École Polytechnique de Thiès', 'subtitle' => 'Senegal', 'logo' => $copy('logos/ept-senegal.svg', 'partners/ept-senegal.svg'), 'sort_order' => 2]);
         }
     }

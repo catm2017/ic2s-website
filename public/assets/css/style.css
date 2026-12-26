@@ -368,3 +368,6 @@ textarea { min-height: 140px; resize: vertical; }
 /* Member / speaker photos uploaded from the back-office */
 .avatar-photo { overflow: hidden; background: var(--bg-soft); }
 .avatar-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Partner card without an uploaded logo: neutral mark of the same size */
+.partner-mark { flex: none; height: 64px; min-width: 64px; padding: 0 .8rem; border-radius: 12px; display: grid; place-items: center; background: var(--navy-700); color: #fff; font-weight: 700; font-size: .9rem; letter-spacing: .03em; }

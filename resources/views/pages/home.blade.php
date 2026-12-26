@@ -42,10 +42,10 @@
     <div class="reveal">
       <span class="kicker">About the conference</span>
       <h2>Where Moroccan and Senegalese research meet</h2>
-      <p class="lead">IC2S gives researchers and doctoral students a forum to present their work, discuss research methods and findings with peers, and receive feedback on ongoing research.</p>
+      <p class="lead">IC2S gives researchers and PhD students a forum to present their work, discuss research methods and findings with peers, and receive feedback on ongoing research.</p>
       <ul class="check-list">
         <li><strong>Scientific exchange</strong> — discuss methods and results with peers and get feedback on ongoing work.</li>
-        <li><strong>Academic audience</strong> — researchers, faculty members and doctoral students working in computing.</li>
+        <li><strong>Academic audience</strong> — researchers, faculty members and PhD students working in computing.</li>
         <li><strong>Morocco and Senegal</strong> — bringing the two academic communities together and opening opportunities for joint research.</li>
       </ul>
       <a class="btn btn-outline-dark" href="{{ route('about') }}">Learn more</a>

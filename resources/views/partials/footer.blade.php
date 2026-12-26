@@ -4,7 +4,7 @@
     <div class="footer-grid" style="padding-top:3rem">
       <div class="footer-brand">
         <img src="{{ asset('assets/img/logo-ic2s-white.svg') }}" alt="IC2S">
-        <p>IC2S 2027 brings together researchers and doctoral students from Morocco, Senegal and beyond to share research in cybersecurity, artificial intelligence and web technologies.</p>
+        <p>IC2S 2027 brings together researchers and PhD students from Morocco, Senegal and beyond to share research in cybersecurity, artificial intelligence and web technologies.</p>
       </div>
       <div>
         <h4>Conference</h4>
@@ -13,7 +13,6 @@
           <li><a href="{{ route('tracks') }}">Research Tracks</a></li>
           <li><a href="{{ route('committees') }}">Committees</a></li>
           <li><a href="{{ route('program') }}">Program</a></li>
-          <li><a href="{{ route('past-events') }}">Past Events</a></li>
         </ul>
       </div>
       <div>

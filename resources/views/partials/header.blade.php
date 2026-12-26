@@ -27,9 +27,13 @@
             <li><a href="{{ route('important-dates') }}" class="{{ request()->routeIs('important-dates') ? 'active' : '' }}">Important Dates</a></li>
           </ul>
         </li>
-        <li><a href="{{ route('committees') }}" class="{{ request()->routeIs('committees') ? 'active' : '' }}">Committees</a></li>
+        <li class="has-sub"><a href="{{ route('committees') }}" class="{{ request()->routeIs('committees') ? 'active' : '' }}">Committees</a>
+          <ul class="sub-menu">
+            <li><a href="{{ route('committees') }}#senior">Senior Committee</a></li>
+            <li><a href="{{ route('committees') }}#junior">Junior Committee</a></li>
+          </ul>
+        </li>
         <li><a href="{{ route('program') }}" class="{{ request()->routeIs('program') ? 'active' : '' }}">Program</a></li>
-        <li><a href="{{ route('past-events') }}" class="{{ request()->routeIs('past-events') ? 'active' : '' }}">Past Events</a></li>
         <li><a href="{{ route('registration') }}" class="{{ request()->routeIs('registration') ? 'active' : '' }}">Registration</a></li>
         <li><a href="{{ route('venue') }}" class="{{ request()->routeIs('venue') ? 'active' : '' }}">Venue</a></li>
         <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a></li>
