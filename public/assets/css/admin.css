@@ -29,3 +29,13 @@ html:not(.dark) .fi-main-ctn { background-color: #f1f3f5; }
 .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-label,
 .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-icon { color: #4ade80 !important; }
 .fi-sidebar .fi-icon-btn:hover { background-color: #1c1c1f !important; color: #fff !important; }
+
+/* IC2S logo (same markup as the public site, see partials/logo.blade.php) */
+.ic2s-logo { display: inline-flex; align-items: center; gap: .5rem; color: #14201b; line-height: 1; height: 100%; }
+.ic2s-logo .logo-symbol { height: 100%; width: auto; flex: none; }
+.ic2s-logo-text { display: flex; flex-direction: column; gap: .2rem; }
+.ic2s-logo-word { font-family: "Montserrat", "Arial Black", Arial, sans-serif; font-weight: 800; font-size: 1.35rem; }
+.ic2s-logo-two { color: #c1272d; }
+.ic2s-logo-name { font-family: "Inter", Arial, sans-serif; font-weight: 600; font-size: .45rem; letter-spacing: .18em; text-transform: uppercase; line-height: 1.4; }
+/* The logo always sits on a cream plate (charter: light background), on the black sidebar and the dark login page */
+.fi-logo { background: #f7f5ef; border-radius: .6rem; padding: .3rem .6rem; box-sizing: content-box; }

@@ -3,7 +3,7 @@
   <div class="container">
     <div class="footer-grid" style="padding-top:3rem">
       <div class="footer-brand">
-        <img src="{{ asset('assets/img/logo-ic2s-white.svg') }}" alt="IC2S">
+        @include('partials.logo', ['dark' => true, 'bg' => '#14201b'])
         <p>IC2S 2027 brings together researchers and PhD students from Morocco, Senegal and beyond to share research in cybersecurity, artificial intelligence and web technologies.</p>
       </div>
       <div>

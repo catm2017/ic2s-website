@@ -11,8 +11,7 @@
   <div class="flag-ribbon" aria-hidden="true"></div>
   <div class="container">
     <a class="brand" href="{{ route('home') }}" aria-label="{{ $conference->short_name }} home">
-      <img src="{{ asset('assets/img/logo-ic2s.svg') }}" alt="">
-      <span class="brand-text"><strong>{{ $conference->short_name }}</strong><small>Rabat · Morocco &amp; Senegal</small></span>
+      @include('partials.logo')
     </a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span></button>
     <nav class="main-nav" id="main-nav" aria-label="Main">

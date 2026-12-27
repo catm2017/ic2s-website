@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Track extends Model
 {
-    public const COLORS = ['green' => 'Green', 'gold' => 'Gold', 'red' => 'Red', 'navy' => 'Navy'];
+    public const COLORS = ['green' => 'Green', 'gold' => 'Gold', 'red' => 'Red', 'navy' => 'Dark green'];
 
     public const ICONS = [
         'shield' => 'Shield (security)',

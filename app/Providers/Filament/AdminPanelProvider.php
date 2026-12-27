@@ -29,6 +29,8 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('IC2S · Back-office')
+            ->brandLogo(fn () => view('partials.logo', ['bg' => '#f7f5ef']))
+            ->brandLogoHeight('3rem')
             ->favicon(asset('assets/img/favicon.svg'))
             ->colors([
                 'primary' => Color::hex('#00853f'),
@@ -40,7 +42,8 @@ class AdminPanelProvider extends PanelProvider
             // Black sidebar and light grey background (public/assets/css/admin.css)
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): string => '<link rel="stylesheet" href="'.e(asset('assets/css/admin.css')).'?v='.filemtime(public_path('assets/css/admin.css')).'">',
+                fn (): string => '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Montserrat:wght@800&display=swap">'
+                    .'<link rel="stylesheet" href="'.e(asset('assets/css/admin.css')).'?v='.filemtime(public_path('assets/css/admin.css')).'">',
             )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

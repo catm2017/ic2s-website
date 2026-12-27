@@ -12,6 +12,7 @@
   <meta name="robots" content="noindex">
   <title>@yield('title') | IC2S</title>
   <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/favicon.svg') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
   <style>
     .error-page { min-height: 100vh; display: flex; flex-direction: column; background: var(--sand, #f6efe3); }
@@ -19,7 +20,7 @@
     .error-top .container { display: flex; align-items: center; height: 76px; }
     .error-main { flex: 1; display: grid; place-items: center; padding: 4rem 1.25rem; }
     .error-card { max-width: 620px; text-align: center; }
-    .error-code { font-family: var(--font-head, Georgia, serif); font-size: clamp(4.5rem, 14vw, 8rem); line-height: 1; font-weight: 700; color: var(--navy-900, #0a1f3c); margin: 0; }
+    .error-code { font-family: var(--font-head, Arial, sans-serif); font-size: clamp(4.5rem, 14vw, 8rem); line-height: 1; font-weight: 700; color: var(--navy-900, #0a1f3c); margin: 0; }
     .error-code span { color: var(--green, #00853f); }
     .error-card h1 { font-size: 1.6rem; margin: 1rem 0 .75rem; color: var(--navy-900, #0a1f3c); }
     .error-card p { color: var(--muted, #5b6472); margin: 0 auto 2rem; }
@@ -31,10 +32,7 @@
   <div class="error-top">
     <div class="flag-ribbon" aria-hidden="true"></div>
     <div class="container">
-      <a class="brand" href="{{ url('/') }}" aria-label="IC2S home" style="flex-direction:row;align-items:center;gap:.75rem">
-        <img src="{{ asset('assets/img/logo-ic2s.svg') }}" alt="">
-        <span class="brand-text"><strong>IC2S</strong><small>Rabat · Morocco &amp; Senegal</small></span>
-      </a>
+      <a class="brand" href="{{ url('/') }}" aria-label="IC2S home">@include('partials.logo')</a>
     </div>
   </div>
   <main class="error-main">

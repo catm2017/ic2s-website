@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="IC2S – International Conference on Smart Systems">
+<!-- IC2S logo "nœuds" without flags. Text uses Montserrat / Inter when installed (Arial otherwise); the website draws the logo with its web fonts. -->
+<rect width="640" height="260" rx="24" fill="#f7f5ef"/>
+<g transform="translate(60 26) scale(1)">
+  <path d="M106 34 L34 104 L106 174" fill="none" stroke="#006233" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#006233"><circle cx="106" cy="34" r="32"/><circle cx="34" cy="104" r="32"/><circle cx="106" cy="174" r="32"/></g>
+  <g fill="#f7f5ef"><circle cx="34" cy="34" r="37.5"/><circle cx="106" cy="104" r="37.5"/><circle cx="34" cy="174" r="37.5"/></g>
+  <circle cx="34" cy="34" r="32" fill="#c1272d"/><circle cx="34" cy="174" r="32" fill="#c1272d"/>
+  <circle cx="106" cy="104" r="30.5" fill="#fdef42" stroke="#006233" stroke-width="3.5"/>
+</g>
+<text x="240" y="140" font-family="Montserrat, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="104" fill="#14201b">IC<tspan fill="#c1272d">2</tspan>S</text>
+<g font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17" letter-spacing="4.2" fill="#14201b">
+<text x="243" y="182">INTERNATIONAL CONFERENCE</text><text x="243" y="206">ON SMART SYSTEMS</text></g>
+</svg>
