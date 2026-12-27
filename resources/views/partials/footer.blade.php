@@ -41,5 +41,5 @@
   </div>
 </footer>
 <a class="back-to-top" href="#main" aria-label="Back to top">↑</a>
-<script src="{{ asset('assets/js/main.js') }}"></script>
+<script src="{{ \App\Support\VersionedAsset::url('assets/js/main.js') }}"></script>
 @stack('scripts')

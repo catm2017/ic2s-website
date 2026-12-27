@@ -8,7 +8,7 @@
 @php($dark = $dark ?? false)
 @php($bg = $bg ?? ($dark ? '#006233' : '#ffffff'))
 @php($link = $dark ? '#f7f5ef' : '#006233')
-<svg class="logo-symbol" viewBox="0 0 140 208" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<svg class="logo-symbol" width="{{ $size ?? 39 }}" height="{{ round(($size ?? 39) * 208 / 140) }}" viewBox="0 0 140 208" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <g fill="{{ $link }}" stroke="{{ $link }}">
     <path d="M106 34 L34 104 L106 174" fill="none" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="106" cy="34" r="32" stroke="none"/><circle cx="34" cy="104" r="32" stroke="none"/><circle cx="106" cy="174" r="32" stroke="none"/>

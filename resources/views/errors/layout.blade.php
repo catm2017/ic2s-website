@@ -13,7 +13,7 @@
   <title>@yield('title') | IC2S</title>
   <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/favicon.svg') }}">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+  <link rel="stylesheet" href="{{ \App\Support\VersionedAsset::url('assets/css/style.css') }}">
   <style>
     .error-page { min-height: 100vh; display: flex; flex-direction: column; background: var(--sand, #f6efe3); }
     .error-top { background: #fff; border-bottom: 1px solid var(--line, #e5e7eb); }
