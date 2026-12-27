@@ -76,7 +76,7 @@ class PublicPagesTest extends TestCase
             ->assertSee('researchers and PhD students')->assertDontSee('doctoral students');
         $this->get('/tracks')->assertDontSee('Web security and privacy');
         $this->get('/committees')->assertSee('id="senior"', false)->assertSee('id="junior"', false);
-        $this->get('/important-dates')->assertSee('28 February 2027')->assertSee('3 – 4 April 2027');
+        $this->get('/important-dates')->assertSee('28 February 2027')->assertSee('3 – 4 April 2027')->assertSee('20 April 2027');
         $this->get('/about')
             ->assertSee('Co-organizing institutes')->assertDontSee('<h3>Morocco and Senegal</h3>', false)
             ->assertDontSee('supmti-rabat.svg')->assertSee('partner-mark', false)

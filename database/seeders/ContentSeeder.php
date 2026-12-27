@@ -66,7 +66,7 @@ class ContentSeeder extends Seeder
             ['Call for Papers release', null, false],
             ['Paper submission deadline', 'Paper submission', true, '2027-02-28'],
             ['Notification of acceptance', 'Notification to authors', true],
-            ['Final (camera-ready) paper', 'Final paper', true],
+            ['Final (camera-ready) paper', 'Final paper', true, '2027-04-20'],
             ['Registration deadline', null, false, '2027-04-03', '2027-04-04'],
         ];
 
