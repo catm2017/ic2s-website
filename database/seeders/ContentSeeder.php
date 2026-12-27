@@ -179,7 +179,7 @@ class ContentSeeder extends Seeder
         }
 
         if (Partner::query()->doesntExist()) {
-            Partner::create(['name' => 'SUPMTI Rabat', 'subtitle' => 'GENIUS Laboratory · Morocco', 'logo' => null, 'sort_order' => 1]);
+            Partner::create(['name' => 'SUPMTI Rabat', 'subtitle' => 'GENIUS Laboratory · Morocco', 'logo' => $copy('logos/supmti-rabat.png', 'partners/supmti-rabat.png'), 'sort_order' => 1]);
             Partner::create(['name' => 'École Polytechnique de Thiès', 'subtitle' => 'Senegal', 'logo' => $copy('logos/ept-senegal.svg', 'partners/ept-senegal.svg'), 'sort_order' => 2]);
         }
     }
